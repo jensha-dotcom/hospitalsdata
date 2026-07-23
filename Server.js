@@ -36,6 +36,46 @@ app.get("/doctors", async (req, res) => {
 
 
 // ======================
+// GET - Search Doctor By Name (NEW FEATURE)
+// ======================
+app.get("/doctors/search/:name", async (req, res) => {
+
+    try {
+
+        const name = req.params.name;
+
+
+        const result = await sql.query`
+
+            SELECT * FROM Doctordetails
+
+            WHERE DoctorName LIKE ${'%' + name + '%'}
+
+        `;
+
+
+        if(result.recordset.length === 0){
+
+            return res.status(404)
+            .send("No Doctor Found");
+
+        }
+
+
+        res.json(result.recordset);
+
+
+    } catch(err){
+
+        res.status(500).send(err.message);
+
+    }
+
+});
+
+
+
+// ======================
 // GET - Read One Doctor
 // ======================
 app.get("/doctors/:id", async (req,res)=>{
@@ -61,6 +101,7 @@ app.get("/doctors/:id", async (req,res)=>{
     }
 
 });
+
 
 
 
@@ -119,6 +160,7 @@ app.post("/doctors", async(req,res)=>{
 
 
 
+
 // ======================
 // PUT - Update Doctor
 // ======================
@@ -165,6 +207,8 @@ app.put("/doctors/:id", async(req,res)=>{
     }
 
 });
+
+
 
 
 
@@ -247,6 +291,8 @@ app.patch("/doctors/:id", async(req,res)=>{
 
 
 
+
+
 // ======================
 // DELETE - Delete Doctor
 // ======================
@@ -284,12 +330,14 @@ app.delete("/doctors/:id", async(req,res)=>{
 
 
 
+
 // Home
 app.get("/", (req,res)=>{
 
     res.send("Hospital API is Running");
 
 });
+
 
 
 
