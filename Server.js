@@ -73,6 +73,47 @@ app.get("/doctors/search/:name", async (req, res) => {
 
 });
 
+// Add Appointment
+app.post("/appointments", async (req, res) => {
+    try {
+
+        const {
+            DoctorID,
+            PatientName,
+            AppointmentDate,
+            AppointmentTime
+        } = req.body;
+
+
+        const query = `
+        INSERT INTO Appointments
+        (DoctorID, PatientName, AppointmentDate, AppointmentTime)
+        VALUES
+        (${DoctorID},
+        '${PatientName}',
+        '${AppointmentDate}',
+        '${AppointmentTime}')
+        `;
+
+
+        await sql.query(query);
+
+
+        res.status(201).json({
+            message: "Appointment added successfully"
+        });
+
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: "Error adding appointment",
+            error: error.message
+        });
+
+    }
+});
+
 
 
 // ======================
